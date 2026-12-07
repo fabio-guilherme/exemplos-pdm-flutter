@@ -39,6 +39,7 @@ class _TodoPageState extends State<TodoPage> {
     setState(() {
       _isLoading = true;
       _errorMessage = null;
+      _todo = null;
     });
 
     try {
@@ -50,6 +51,7 @@ class _TodoPageState extends State<TodoPage> {
         final decoded = jsonDecode(response.body) as Map<String, dynamic>;
 
         if (!mounted) return;
+
         setState(() {
           _todo = decoded;
         });
@@ -60,6 +62,7 @@ class _TodoPageState extends State<TodoPage> {
       }
     } catch (error) {
       if (!mounted) return;
+
       setState(() {
         _errorMessage = 'Não foi possível obter os dados: $error';
       });
@@ -95,6 +98,7 @@ class _TodoPageState extends State<TodoPage> {
               Text('ID: ${_todo!['id']}'),
               Text('Título: ${_todo!['title']}'),
               Text('Concluída: ${_todo!['completed']}'),
+              Text('Utilizador: ${_todo!['userId']}'),
             ],
           ],
         ),
