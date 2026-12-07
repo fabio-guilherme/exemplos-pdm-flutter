@@ -42,9 +42,7 @@ class _TodoPageState extends State<TodoPage> {
     });
 
     try {
-      final uri = Uri.parse(
-        'https://jsonplaceholder.typicode.com/todos/1',
-      );
+      final uri = Uri.parse('https://jsonplaceholder.typicode.com/todos/1');
 
       final response = await http.get(uri);
 
@@ -77,30 +75,22 @@ class _TodoPageState extends State<TodoPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Dados de um serviço remoto'),
-      ),
+      appBar: AppBar(title: const Text('Dados de um serviço remoto')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Vamos obter uma tarefa através de um pedido HTTP GET.',
-            ),
+            const Text('Vamos obter uma tarefa através de um pedido HTTP GET.'),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: _isLoading ? null : _loadTodo,
               child: const Text('Obter tarefa'),
             ),
             const SizedBox(height: 20),
-            if (_isLoading)
-              const Center(child: CircularProgressIndicator()),
+            if (_isLoading) const Center(child: CircularProgressIndicator()),
             if (_errorMessage != null)
-              Text(
-                _errorMessage!,
-                style: const TextStyle(color: Colors.red),
-              ),
+              Text(_errorMessage!, style: const TextStyle(color: Colors.red)),
             if (_todo != null) ...[
               Text('ID: ${_todo!['id']}'),
               Text('Título: ${_todo!['title']}'),
